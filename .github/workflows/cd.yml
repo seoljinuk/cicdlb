@@ -25,7 +25,7 @@ jobs:
           username: ubuntu
           key: ${{ secrets.EC2_KEY }}
           script: |
-            cd ~/cicdapp
+            cd ~/cicdlb
             git pull
             cat > .env <<EOF
             DOCKER_USERNAME=${{ secrets.DOCKER_USERNAME }}
