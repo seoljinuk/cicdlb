@@ -110,6 +110,9 @@
 	</dependencies>
 
 	<build>
+		<!-- 빌드 결과 파일 이름 : target/shopping.jar -->
+		<finalName>shopping</finalName>	
+		
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

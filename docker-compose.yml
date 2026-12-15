@@ -1,0 +1,25 @@
+# 로드 밸런싱용 : EC2 2대에서 똑같이 실행합니다.
+# DB는 RDS, 상품 이미지는 S3를 쓰므로 오라클 컨테이너는 없습니다.
+services:
+  # 스프링 API 서버
+  shop-backend:
+    image: ${DOCKER_USERNAME}/shop-backend-img:latest
+    container_name: shop-backend-ctr
+    environment:
+      SPRING_DATASOURCE_URL: ${DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+    restart: always
+
+  # 리액트 화면 (Nginx)
+  shop-frontend:
+    image: ${DOCKER_USERNAME}/shop-frontend-img:latest
+    container_name: shop-frontend-ctr
+    environment:
+      # nginx.conf.template의 ${S3_IMAGE_URL} 자리에 들어갑니다.
+      S3_IMAGE_URL: ${S3_IMAGE_URL}
+    ports:
+      - "80:80"
+    depends_on:
+      - shop-backend
+    restart: always
