@@ -41,3 +41,31 @@ jobs:
         run: |
           npm ci
           npm run build 
+          
+      # 상품 이미지를 S3에 업로드
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Upload images to S3
+        run: aws s3 sync reactshop-cicd/public/images "s3://${{ secrets.S3_BUCKET }}/images"
+
+      # Docker Hub 로그인
+      - name: Login to DockerHub
+        run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+      # 스프링 이미지 생성과 업로드
+      - name: Build and Push Backend Image
+        run: |
+          docker build -t "${{ secrets.DOCKER_USERNAME }}/shop-backend-img:latest" shop-app-cicd
+          docker push "${{ secrets.DOCKER_USERNAME }}/shop-backend-img:latest"
+
+      # 리액트 이미지 생성과 업로드
+      - name: Build and Push Frontend Image
+        run: |
+          docker build -t "${{ secrets.DOCKER_USERNAME }}/shop-frontend-img:latest" reactshop-cicd
+          docker push "${{ secrets.DOCKER_USERNAME }}/shop-frontend-img:latest"
+          
