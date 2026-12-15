@@ -2,7 +2,7 @@ name: Shop CI
 
 on:
   push:
-    branches:
+    branches: ##
       - main
 
 jobs:
