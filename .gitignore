@@ -1,0 +1,27 @@
+# Spring Boot
+target/
+*.class
+
+# 개인 PC 전용 Maven 설정 (Windows 경로가 들어 있음)
+shop-app-cicd/.mvn/maven.config
+
+# React
+node_modules/
+dist/
+build/
+
+# 환경 변수 (비밀 정보)
+.env
+.env.local
+
+# AWS 키 파일
+*.pem
+*.csv
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
